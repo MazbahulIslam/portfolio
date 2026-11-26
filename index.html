@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md. Mazbahul Islam | Cybersecurity Specialist</title>
+<meta name="description" content="Portfolio of Md. Mazbahul Islam: writeups, bug bounty PoCs, certificates and tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04080a;--panel:#0a1215;--line:#16302a;--text:#c4d4cf;--dim:#6f8a83;--g:#39ff88;--c:#3fd0ff;--r:#ff4d5e;--y:#ffd24a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 15px/1.7 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow-x:hidden}
+a{color:var(--c);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+#rain{position:fixed;inset:0;z-index:0;opacity:.16;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px)}
+main,nav,footer{position:relative;z-index:1}
+nav{position:sticky;top:0;z-index:10;background:rgba(4,8,10,.9);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:22px;padding:12px 6vw;overflow-x:auto;white-space:nowrap}
+nav b{color:var(--g)}
+nav a{color:var(--dim)}
+nav a:hover{color:var(--g);text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 6vw}
+section{padding:70px 0 10px}
+h2{font-size:clamp(18px,3vw,24px);font-weight:600;color:var(--g);margin-bottom:6px}
+h2 span{color:var(--dim);font-weight:400}
+.sub{color:var(--dim);margin-bottom:28px}
+/* hero */
+.hero{min-height:88vh;display:flex;align-items:center;padding:50px 0}
+.term{width:100%;background:rgba(10,18,21,.92);border:1px solid var(--line);border-radius:10px;box-shadow:0 0 50px rgba(57,255,136,.08)}
+.bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);color:var(--dim);font-size:12px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#2a3a36;display:block}
+.bar i:nth-child(1){background:var(--r)}.bar i:nth-child(2){background:var(--y)}.bar i:nth-child(3){background:var(--g)}
+.bar em{margin-left:10px;font-style:normal}
+.body{padding:26px clamp(16px,4vw,38px) 32px}
+.ln{margin-bottom:6px;word-break:break-word}
+.p{color:var(--g)}
+.name{font-size:clamp(30px,7vw,64px);line-height:1.1;font-weight:800;color:#fff;margin:14px 0 8px;text-shadow:0 0 22px rgba(57,255,136,.35)}
+.role{font-size:clamp(15px,2.4vw,20px);color:var(--c);min-height:1.7em}
+.cur{display:inline-block;width:.6em;height:1.1em;background:var(--g);vertical-align:-.2em;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.out{color:var(--dim)}
+.out b{color:var(--text);font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{border:1px solid var(--g);color:var(--g);padding:8px 16px;border-radius:5px;transition:.15s}
+.btn:hover{background:var(--g);color:var(--bg);text-decoration:none}
+.btn.alt{border-color:var(--c);color:var(--c)}
+.btn.alt:hover{background:var(--c);color:var(--bg)}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--g);transform:translateY(-2px)}
+.card h3{font-size:15px;color:#fff;font-weight:600;line-height:1.4}
+.card p{color:var(--dim);font-size:13.5px;flex:1}
+.meta{font-size:12px;color:var(--dim)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:0 8px;font-size:12px;margin:0 6px 4px 0;color:var(--c)}
+.sev{font-size:12px;font-weight:600;padding:0 8px;border-radius:4px;align-self:flex-start;border:1px solid}
+.sev.critical{color:var(--r);border-color:var(--r)}.sev.high{color:#ff9a3d;border-color:#ff9a3d}
+.sev.medium{color:var(--y);border-color:var(--y)}.sev.low{color:var(--g);border-color:var(--g)}
+.more{margin-top:16px}
+.empty{color:var(--dim);border:1px dashed var(--line);padding:18px;border-radius:8px}
+/* tools */
+.tools{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.row>b{color:var(--g);font-weight:600}
+footer{margin-top:90px;border-top:1px solid var(--line);padding:30px 6vw;text-align:center;color:var(--dim);font-size:13px}
+@media(max-width:600px){.row{grid-template-columns:1fr;gap:6px}nav{gap:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<nav aria-label="Sections">
+  <b>mazbahul@sec:~$</b>
+  <a href="#about">whoami</a>
+  <a href="#writeups">writeups</a>
+  <a href="#bugs">bug-pocs</a>
+  <a href="#certs">certs</a>
+  <a href="#tools">toolkit</a>
+  <a href="#contact">contact</a>
+</nav>
+
+<main>
+<div class="wrap">
+
+<header class="hero" id="about">
+  <div class="term">
+    <div class="bar"><i></i><i></i><i></i><em>bash: mazbahul@sec</em></div>
+    <div class="body">
+      <div class="ln"><span class="p">$</span> whoami</div>
+      <h1 class="name">Md. Mazbahul Islam</h1>
+      <div class="role"><span id="typed"></span><span class="cur"></span></div>
+      <div class="ln out" style="margin-top:22px"><span class="p">$</span> cat about.txt</div>
+      <div class="ln out"><b>Cybersecurity specialist. I break things to understand them, then write down how to fix them. Web app security, bug bounty hunting and CTF-style labs.</b></div>
+      <div class="ln out" style="margin-top:12px"><span class="p">$</span> cat status.txt</div>
+      <div class="ln out">focus&nbsp;&nbsp;&nbsp;&nbsp;: <b>web security, bug bounty</b></div>
+      <div class="ln out">platform&nbsp;: <b>TryHackMe, Medium, bug bounty programs</b></div>
+      <div class="ln out">status&nbsp;&nbsp;&nbsp;: <b style="color:var(--g)">open to opportunities</b></div>
+      <div class="btns">
+        <a class="btn" href="#writeups">read writeups</a>
+        <a class="btn" href="#bugs">view PoCs</a>
+        <a class="btn alt" href="https://tryhackme.com/p/mazbahulislam036" target="_blank" rel="noopener">TryHackMe profile</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="writeups">
+  <h2>~/writeups <span>$ ls -l</span></h2>
+  <p class="sub">Articles I published on Medium.</p>
+  <div class="grid" id="writeupGrid"></div>
+  <p class="more"><a id="mediumLink" href="https://medium.com/@YOUR_MEDIUM_USERNAME" target="_blank" rel="noopener">Read all on Medium</a></p>
+</section>
+
+<section id="bugs">
+  <h2>~/bug-hunting <span>$ ls pocs/</span></h2>
+  <p class="sub">Vulnerabilities I found and reported, with proof of concept. Only fixed or disclosed issues are listed.</p>
+  <div class="grid" id="bugGrid"></div>
+</section>
+
+<section id="certs">
+  <h2>~/certificates <span>$ ls certs/</span></h2>
+  <p class="sub">Courses, rooms and credentials.</p>
+  <div class="grid" id="certGrid"></div>
+</section>
+
+<section id="tools">
+  <h2>~/toolkit <span>$ which *</span></h2>
+  <p class="sub">What I reach for during recon, testing and reporting.</p>
+  <div class="tools" id="toolGrid"></div>
+</section>
+
+<section id="contact">
+  <h2>~/contact <span>$ ./connect.sh</span></h2>
+  <p class="sub">Have a security project or want to talk shop? Write to me.</p>
+  <div class="btns">
+    <a class="btn" href="mailto:mazbahulislam036@gmail.com">mazbahulislam036@gmail.com</a>
+    <a class="btn alt" href="https://tryhackme.com/p/mazbahulislam036" target="_blank" rel="noopener">TryHackMe</a>
+    <a class="btn alt" id="gh" href="https://github.com/MazbahulIslam" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div>© <span id="yr"></span> Md. Mazbahul Islam. Hack ethically, report responsibly.</div>
+</footer>
+
+<script>
+/* ======================================================
+   EDIT YOUR CONTENT HERE. Everything on the page comes
+   from these lists. Add or remove items freely.
+   ====================================================== */
+const MEDIUM_URL = "https://medium.com/@YOUR_MEDIUM_USERNAME";
+const GITHUB_URL = "https://github.com/MazbahulIslam";
+
+const ROLES = ["Cybersecurity Specialist","Bug Bounty Hunter","Web App Pentester","CTF & TryHackMe Player"];
+
+const WRITEUPS = [
+  { title:"Your Medium article title here", date:"2026", tags:["Web","XSS"], summary:"One or two lines about what the article covers.", url:MEDIUM_URL },
+  { title:"Another article title", date:"2026", tags:["TryHackMe","Walkthrough"], summary:"Short summary of the walkthrough or research.", url:MEDIUM_URL },
+  { title:"Third article title", date:"2026", tags:["Bug Bounty"], summary:"Short summary of the finding or technique.", url:MEDIUM_URL }
+];
+
+/* severity: critical | high | medium | low */
+const BUGS = [
+  { title:"Stored XSS in profile bio field", target:"example.com", severity:"high", status:"Fixed", summary:"Unsanitized input was rendered on the profile page, allowing script execution for any visitor.", poc:"https://github.com/MazbahulIslam/YOUR_REPO/blob/main/pocs/stored-xss.md" },
+  { title:"IDOR on invoice download endpoint", target:"example.org", severity:"critical", status:"Disclosed", summary:"Changing the invoice ID exposed other users' invoices without authorization checks.", poc:"https://github.com/MazbahulIslam/YOUR_REPO/blob/main/pocs/idor.md" },
+  { title:"Missing rate limit on login", target:"example.net", severity:"medium", status:"Fixed", summary:"No limit on attempts allowed credential brute forcing.", poc:"https://github.com/MazbahulIslam/YOUR_REPO/blob/main/pocs/rate-limit.md" }
+];
+
+const CERTS = [
+  { name:"Your Certificate Name", issuer:"Issuer (e.g. TryHackMe, eLearnSecurity)", year:"2026", url:"https://tryhackme.com/p/mazbahulislam036" },
+  { name:"Another Certificate", issuer:"Issuer", year:"2026", url:"" },
+  { name:"Another Certificate", issuer:"Issuer", year:"2025", url:"" }
+];
+
+const TOOLS = [
+  { group:"Recon",           items:["Nmap","Amass","Subfinder","httpx","Shodan","Google Dorks"] },
+  { group:"Web testing",     items:["Burp Suite","OWASP ZAP","ffuf","Gobuster","sqlmap","Nuclei"] },
+  { group:"Exploitation",    items:["Metasploit","Hydra","John the Ripper","Hashcat"] },
+  { group:"Network & forensics", items:["Wireshark","tcpdump","Autopsy","CyberChef"] },
+  { group:"Scripting & OS",  items:["Kali Linux","Python","Bash","Git"] }
+];
+/* ====================================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https?:\/\//.test(u) ? u : "";
+
+$("mediumLink").href = MEDIUM_URL;
+$("gh").href = GITHUB_URL;
+$("yr").textContent = new Date().getFullYear();
+
+$("writeupGrid").innerHTML = WRITEUPS.length ? WRITEUPS.map(w => `
+  <article class="card">
+    <div class="meta">${esc(w.date)}</div>
+    <h3>${esc(w.title)}</h3>
+    <p>${esc(w.summary)}</p>
+    <div>${w.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+    <a href="${safeUrl(w.url)}" target="_blank" rel="noopener">Read on Medium</a>
+  </article>`).join("") : '<div class="empty">No writeups yet.</div>';
+
+$("bugGrid").innerHTML = BUGS.length ? BUGS.map(b => `
+  <article class="card">
+    <span class="sev ${esc(b.severity)}">${esc(b.severity)}</span>
+    <h3>${esc(b.title)}</h3>
+    <div class="meta">target: ${esc(b.target)} | status: ${esc(b.status)}</div>
+    <p>${esc(b.summary)}</p>
+    ${safeUrl(b.poc) ? `<a href="${safeUrl(b.poc)}" target="_blank" rel="noopener">View PoC</a>` : ""}
+  </article>`).join("") : '<div class="empty">No PoCs yet.</div>';
+
+$("certGrid").innerHTML = CERTS.map(c => `
+  <article class="card">
+    <div class="meta">${esc(c.year)}</div>
+    <h3>${esc(c.name)}</h3>
+    <p>${esc(c.issuer)}</p>
+    ${safeUrl(c.url) ? `<a href="${safeUrl(c.url)}" target="_blank" rel="noopener">Verify</a>` : ""}
+  </article>`).join("");
+
+$("toolGrid").innerHTML = TOOLS.map(t => `
+  <div class="row"><b>${esc(t.group)}</b><div>${t.items.map(i=>`<span class="tag">${esc(i)}</span>`).join("")}</div></div>`).join("");
+
+/* typing effect */
+(function(){
+  const el = $("typed"); let r = 0, i = 0, del = false;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still) { el.textContent = ROLES.join(" / "); return; }
+  (function tick(){
+    const word = ROLES[r];
+    el.textContent = word.slice(0, i);
+    if (!del && i === word.length) { del = true; return setTimeout(tick, 1400); }
+    if (del && i === 0) { del = false; r = (r + 1) % ROLES.length; }
+    i += del ? -1 : 1;
+    setTimeout(tick, del ? 35 : 75);
+  })();
+})();
+
+/* matrix rain */
+(function(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = $("rain"), x = cv.getContext("2d");
+  const chars = "01アイウエオカキクケコ{}<>/\\$#%";
+  let cols, drops;
+  function size(){ cv.width = innerWidth; cv.height = innerHeight; cols = Math.floor(cv.width / 16); drops = Array.from({length:cols}, () => Math.random() * -50); }
+  size(); addEventListener("resize", size);
+  setInterval(() => {
+    x.fillStyle = "rgba(4,8,10,.12)"; x.fillRect(0, 0, cv.width, cv.height);
+    x.fillStyle = "#39ff88"; x.font = "14px monospace";
+    for (let i = 0; i < cols; i++) {
+      x.fillText(chars[Math.floor(Math.random() * chars.length)], i * 16, drops[i] * 16);
+      if (drops[i] * 16 > cv.height && Math.random() > .975) drops[i] = 0;
+      drops[i]++;
+    }
+  }, 55);
+})();
+</script>
+</body>
+</html>
