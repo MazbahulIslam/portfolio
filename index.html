@@ -176,9 +176,9 @@ const BUGS = [
 ];
 
 const CERTS = [
-  { name:"Your Certificate Name", issuer:"Issuer (e.g. TryHackMe, eLearnSecurity)", year:"2026", url:"https://tryhackme.com/p/mazbahulislam036" },
-  { name:"Another Certificate", issuer:"Issuer", year:"2026", url:"" },
-  { name:"Another Certificate", issuer:"Issuer", year:"2025", url:"" }
+  { name:"Hacker Holidays: Byte Lotus (Certificate of Completion)", issuer:"TryHackMe", year:"Aug 2026", id:"THM-S9JE9WLEKH", url:"https://tryhackme.com/p/mazbahulislam036" },
+  { name:"Pre Security Learning Path (19h 10m)", issuer:"TryHackMe", year:"Jul 2026", id:"THM-QJ5ZJZUPQS", url:"https://tryhackme.com/p/mazbahulislam036" },
+  { name:"Cyber Security (Certificate of Achievement)", issuer:"Arena Web Security", year:"2025", id:"A53W1407S038", url:"" }
 ];
 
 const TOOLS = [
@@ -221,7 +221,8 @@ $("certGrid").innerHTML = CERTS.map(c => `
     <div class="meta">${esc(c.year)}</div>
     <h3>${esc(c.name)}</h3>
     <p>${esc(c.issuer)}</p>
-    ${safeUrl(c.url) ? `<a href="${safeUrl(c.url)}" target="_blank" rel="noopener">Verify</a>` : ""}
+    ${c.id ? `<div class="meta">ID: ${esc(c.id)}</div>` : ""}
+    ${safeUrl(c.url) ? `<a href="${safeUrl(c.url)}" target="_blank" rel="noopener">TryHackMe profile</a>` : ""}
   </article>`).join("");
 
 $("toolGrid").innerHTML = TOOLS.map(t => `
