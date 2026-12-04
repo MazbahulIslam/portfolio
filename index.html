@@ -113,7 +113,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:30px 6vw;text-al
   <h2>~/writeups <span>$ ls -l</span></h2>
   <p class="sub">Articles I published on Medium.</p>
   <div class="grid" id="writeupGrid"></div>
-  <p class="more"><a id="mediumLink" href="https://medium.com/@YOUR_MEDIUM_USERNAME" target="_blank" rel="noopener">Read all on Medium</a></p>
+  <p class="more"><a id="mediumLink" href="https://medium.com/@Mazbahulislam" target="_blank" rel="noopener">Read all on Medium</a></p>
 </section>
 
 <section id="bugs">
@@ -156,7 +156,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:30px 6vw;text-al
    EDIT YOUR CONTENT HERE. Everything on the page comes
    from these lists. Add or remove items freely.
    ====================================================== */
-const MEDIUM_URL = "https://medium.com/@YOUR_MEDIUM_USERNAME";
+const MEDIUM_URL = "https://medium.com/@Mazbahulislam";
 const GITHUB_URL = "https://github.com/MazbahulIslam";
 
 const ROLES = ["Cybersecurity Specialist","Bug Bounty Hunter","Web App Pentester","CTF & TryHackMe Player"];
@@ -169,9 +169,7 @@ const WRITEUPS = [
 
 /* severity: critical | high | medium | low */
 const BUGS = [
-  { title:"Stored XSS in profile bio field", target:"example.com", severity:"high", status:"Fixed", summary:"Unsanitized input was rendered on the profile page, allowing script execution for any visitor.", poc:"https://github.com/MazbahulIslam/YOUR_REPO/blob/main/pocs/stored-xss.md" },
-  { title:"IDOR on invoice download endpoint", target:"example.org", severity:"critical", status:"Disclosed", summary:"Changing the invoice ID exposed other users' invoices without authorization checks.", poc:"https://github.com/MazbahulIslam/YOUR_REPO/blob/main/pocs/idor.md" },
-  { title:"Missing rate limit on login", target:"example.net", severity:"medium", status:"Fixed", summary:"No limit on attempts allowed credential brute forcing.", poc:"https://github.com/MazbahulIslam/YOUR_REPO/blob/main/pocs/rate-limit.md" }
+  { title:"Client-side price manipulation in checkout flow (CWE-602)", target:"Bug bounty program (private report)", severity:"medium", status:"Duplicate", summary:"Client-controlled pricing values were accepted at intermediate checkout steps, while the final payment was correctly rejected server-side. Technical details withheld because the report is private.", poc:"" }
 ];
 
 const CERTS = [
